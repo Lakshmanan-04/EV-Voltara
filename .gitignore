@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+instance/
+*.db
+.DS_Store
+.vscode/
+
+battery_data.csv
+EVBattery_Dataset.csv
+
+model/gbc_battery_model.pkl

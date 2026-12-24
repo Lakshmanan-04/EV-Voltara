@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Add vehicle — Voltara{% endblock %}
+{% block content %}
+<section class="page-intro reveal"><span class="eyebrow">YOUR GARAGE / 02</span><h1>Make room for<br><span>your next drive.</span></h1><p>Add the details once. Keep your vehicle information together.</p></section>
+<form method="POST" class="glass-panel register-panel reveal">
+  <div class="panel-heading"><div><span class="eyebrow">VEHICLE PROFILE</span><h2>Vehicle details</h2></div><span class="panel-number">NEW ENTRY</span></div>
+  <div class="form-grid">
+    <div class="form-field"><label for="owner">Owner name</label><input id="owner" name="owner" placeholder="Your name" required></div>
+    <div class="form-field"><label for="vehicle_no">Vehicle number</label><input id="vehicle_no" name="vehicle_no" placeholder="e.g. TN 00 AB 1234" required></div>
+    <div class="form-field"><label for="battery">Battery capacity <small>kWh</small></label><input id="battery" name="battery" type="number" step="0.1" min="0" placeholder="72.5" required></div>
+    <div class="form-field"><label for="battery_type">Battery chemistry</label><select id="battery_type" name="battery_type"><option>Li-ion</option><option>LiFePO4</option></select></div>
+    <div class="form-field"><label for="range_km">Estimated range <small>km</small></label><input id="range_km" name="range_km" type="number" step="0.1" min="0" placeholder="450" required></div>
+    <div class="form-field"><label for="motor">Motor type</label><input id="motor" name="motor" placeholder="Permanent magnet" required></div>
+    <div class="form-field"><label for="charging">Charging type</label><select id="charging" name="charging"><option>AC</option><option>DC</option><option>AC + DC</option></select></div>
+    <div class="form-field"><label for="purchase_date">Purchase date</label><input id="purchase_date" name="purchase_date" type="date" required></div>
+  </div>
+  <button class="button button-primary submit-button" type="submit">Save to my garage <span>↗</span></button>
+</form>
+{% endblock %}

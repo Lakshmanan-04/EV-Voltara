@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}My garage — Voltara{% endblock %}
+{% block content %}
+<section class="page-intro garage-intro reveal"><div><span class="eyebrow">YOUR GARAGE / 03</span><h1>All yours.<br><span>All together.</span></h1><p>Your electric vehicles, in one considered view.</p></div><a class="button button-primary" href="{{ url_for('register') }}">Add vehicle <span>↗</span></a></section>
+{% if vehicles %}
+  <div class="garage-count reveal"><span>{{ vehicles|length }} VEHICLE{% if vehicles|length != 1 %}S{% endif %} REGISTERED</span><span>UPDATED VIEW <b>✳</b></span></div>
+  <section class="vehicle-grid">{% for v in vehicles %}
+    <article class="vehicle-card reveal"><div class="vehicle-card-top"><span class="eyebrow">EV / {{ '%02d'|format(loop.index) }}</span><form method="POST" action="{{ url_for('delete_vehicle', vehicle_id=v['id']) }}" onsubmit="return confirm('Remove this vehicle from your garage?')"><button class="icon-button" aria-label="Delete vehicle" title="Delete vehicle">×</button></form></div><div class="vehicle-illustration"><div class="vehicle-halo"></div><div class="vehicle-glyph">ϟ</div></div><h2>{{ v['vehicle_no'] }}</h2><p class="vehicle-owner">Registered to {{ v['owner'] }}</p><div class="vehicle-specs"><div><small>BATTERY</small><strong>{{ v['battery'] }} <i>kWh</i></strong></div><div><small>RANGE</small><strong>{{ v['range_km'] }} <i>km</i></strong></div><div><small>CHEMISTRY</small><strong>{{ v['battery_type'] }}</strong></div><div><small>CHARGING</small><strong>{{ v['charging'] }}</strong></div></div><div class="vehicle-foot"><span>{{ v['motor'] }}</span><span>{{ v['purchase_date'] }}</span></div></article>
+  {% endfor %}</section>
+{% else %}
+  <section class="empty-state reveal"><div class="empty-icon">＋</div><span class="eyebrow">A FRESH START</span><h2>Your garage is<br><span>ready when you are.</span></h2><p>Add your first electric vehicle to get started.</p><a class="button button-primary" href="{{ url_for('register') }}">Add your first vehicle <span>↗</span></a></section>
+{% endif %}
+{% endblock %}

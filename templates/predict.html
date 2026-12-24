@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Battery health — Voltara{% endblock %}
+{% block content %}
+<section class="page-intro reveal"><span class="eyebrow"><span class="pulse-dot"></span> BATTERY INTELLIGENCE / 01</span><h1>A little more<br><span>peace of mind.</span></h1><p>Enter your battery readings to see how they compare with the patterns learned by the model.</p></section>
+<section class="predict-layout">
+  <form class="glass-panel prediction-form reveal" method="POST">
+    <div class="panel-heading"><div><span class="eyebrow">LIVE DIAGNOSTIC</span><h2>Battery readings</h2></div><span class="panel-number">01 — 03</span></div>
+    <label class="field-label" for="soc">State of charge <span>SOC / %</span></label><div class="input-wrap"><input id="soc" name="soc" type="number" step="any" placeholder="e.g. 82" required><span>%</span></div>
+    <label class="field-label" for="temperature">Temperature <span>KELVIN / K</span></label><div class="input-wrap"><input id="temperature" name="temperature" type="number" step="any" placeholder="e.g. 305" required><span>K</span></div>
+    <label class="field-label" for="voltage">Voltage <span>VOLTS / V</span></label><div class="input-wrap"><input id="voltage" name="voltage" type="number" step="any" placeholder="e.g. 3.8" required><span>V</span></div>
+    <button class="button button-primary submit-button" type="submit">Analyse battery <span>↗</span></button>
+    <p class="form-note"><span>✳</span> This is a machine-learning estimate, not a certified battery diagnostic.</p>
+  </form>
+  <aside class="result-panel reveal">
+    {% if prediction %}
+      <div class="result-orb {% if prediction.healthy %}is-good{% else %}is-bad{% endif %}"><div class="result-orb-inner"><span>{% if prediction.healthy %}✓{% else %}!{% endif %}</span></div></div>
+      <span class="eyebrow">ANALYSIS COMPLETE</span><h2>{{ prediction.title }}</h2><p>{{ prediction.description }}</p>
+      <div class="result-metric"><div><span>Model confidence</span><strong>{{ prediction.confidence }}%</strong></div><div class="metric-track"><i style="width: {{ prediction.confidence }}%"></i></div></div>
+      <div class="result-metric"><div><span>Estimated degraded-class probability</span><strong>{{ prediction.bad_probability }}%</strong></div><div class="metric-track"><i class="metric-warm" style="width: {{ prediction.bad_probability }}%"></i></div></div>
+      <p class="result-footnote">Confidence reflects the model's nearest-neighbour vote distribution, not a calibrated probability of real-world failure.</p>
+      <a class="text-link" href="{{ url_for('predict') }}">Run another check <span>↗</span></a>
+    {% else %}
+      <div class="result-placeholder"><div class="scan-rings"><span>ϟ</span></div><span class="eyebrow">YOUR RESULTS, REFINED</span><h2>Clarity is<br><span>one reading away.</span></h2><p>Your battery health summary will appear here after analysis.</p><div class="placeholder-rule"></div><small>01 / INPUT &nbsp;&nbsp; 02 / ANALYSE &nbsp;&nbsp; 03 / INSIGHT</small></div>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{
+  "model": "K-Nearest Neighbors",
+  "dataset_rows_after_cleaning": 728,
+  "class_counts": {
+    "0": 364,
+    "1": 364
+  },
+  "test_size": 0.2,
+  "random_state": 42,
+  "stratified_split": true,
+  "best_parameters": {
+    "n_neighbors": 7,
+    "p": 2,
+    "weights": "distance"
+  },
+  "nested_cv_accuracy_mean": 0.903713527851459,
+  "nested_cv_accuracy_std": 0.03430506940151794,
+  "holdout_accuracy": 0.9315068493150684,
+  "holdout_roc_auc": 0.9821730155751547,
+  "confusion_matrix": [
+    [
+      69,
+      4
+    ],
+    [
+      6,
+      67
+    ]
+  ],
+  "note": "Exploratory random split. Dataset rows appear trajectory-ordered; validate on independent battery runs before claiming real-world generalization."
+}
